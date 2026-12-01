@@ -24,12 +24,18 @@
 package me.sizableshrimp.adventofcode2026.days
 
 import me.sizableshrimp.adventofcode2026.templates.Day
-import me.sizableshrimp.adventofcode2026.util.*
+import me.sizableshrimp.adventofcode2026.util.repeat
+import me.sizableshrimp.adventofcode2026.util.toInts
 
 class Day01 : Day() {
-    override fun evaluate(): Result {
-        return Result.of(null, null)
-    }
+    override fun evaluate() =
+        this.lines.toInts()
+            .groupingBy { it }
+            .eachCount()
+            .entries
+            .sortedBy { (_, v) -> v }
+            .map { (k, _) -> k }
+            .let { Result(it.takeLast(3).reduce(Int::times), it.take(3).reduce(Int::times)) }
 
     companion object {
         @JvmStatic

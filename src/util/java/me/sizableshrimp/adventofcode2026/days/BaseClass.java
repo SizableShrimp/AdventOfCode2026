@@ -26,7 +26,7 @@ package me.sizableshrimp.adventofcode2026.days;
 import me.sizableshrimp.adventofcode2026.templates.Day;
 
 public class BaseClass extends Day {
-    public static void main(String[] args) {
+    static void main() {
         new BaseClass().run();
     }
 

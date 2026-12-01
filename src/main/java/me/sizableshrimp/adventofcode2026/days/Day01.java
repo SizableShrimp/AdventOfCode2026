@@ -23,15 +23,16 @@
 
 package me.sizableshrimp.adventofcode2026.days;
 
-import com.google.common.collect.Multimap;
-import com.google.common.collect.MultimapBuilder;
 import it.unimi.dsi.fastutil.ints.IntList;
+import it.unimi.dsi.fastutil.objects.Object2LongMap;
+import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
 import me.sizableshrimp.adventofcode2026.helper.ListConvert;
 import me.sizableshrimp.adventofcode2026.helper.OccurrenceHelper;
 import me.sizableshrimp.adventofcode2026.templates.Day;
 
+import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.Map;
+import java.util.List;
 
 public class Day01 extends Day {
     static void main() {
@@ -41,15 +42,11 @@ public class Day01 extends Day {
     @Override
     protected Result evaluate() {
         IntList ids = ListConvert.ints(this.lines);
-        Map<Integer, Long> idToOccurrence = OccurrenceHelper.getOccurrences(ids);
+        Object2LongOpenHashMap<Integer> idToOccurrence = OccurrenceHelper.getOccurrences(ids);
+        List<Object2LongMap.Entry<Integer>> entryList = new ArrayList<>(idToOccurrence.object2LongEntrySet());
+        entryList.sort(Comparator.comparingLong(Object2LongMap.Entry::getLongValue));
+        int[] sortedIds = entryList.stream().mapToInt(Object2LongMap.Entry::getKey).toArray();
 
-        return Result.of(this.solve(false, idToOccurrence), this.solve(true, idToOccurrence));
-    }
-
-    private Long solve(boolean lowestIds, Map<Integer, Long> idToOccurrence) {
-        Multimap<Long, Long> map = MultimapBuilder.treeKeys(lowestIds ? Comparator.naturalOrder() : Comparator.<Long>reverseOrder()).arrayListValues().build();
-        idToOccurrence.forEach((k, v) -> map.put(v, Long.valueOf(k)));
-
-        return map.entries().stream().limit(3).map(Map.Entry::getValue).reduce(1L, (a, b) -> a * b);
+        return Result.of(sortedIds[sortedIds.length - 1] * sortedIds[sortedIds.length - 2] * sortedIds[sortedIds.length - 3], sortedIds[0] * sortedIds[1] * sortedIds[2]);
     }
 }
