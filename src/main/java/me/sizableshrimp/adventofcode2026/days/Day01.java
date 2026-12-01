@@ -23,20 +23,33 @@
 
 package me.sizableshrimp.adventofcode2026.days;
 
+import com.google.common.collect.Multimap;
+import com.google.common.collect.MultimapBuilder;
+import it.unimi.dsi.fastutil.ints.IntList;
+import me.sizableshrimp.adventofcode2026.helper.ListConvert;
+import me.sizableshrimp.adventofcode2026.helper.OccurrenceHelper;
 import me.sizableshrimp.adventofcode2026.templates.Day;
 
+import java.util.Comparator;
+import java.util.Map;
+
 public class Day01 extends Day {
-    public static void main(String[] args) {
+    static void main() {
         new Day01().run();
     }
 
     @Override
     protected Result evaluate() {
-        return Result.of(null, null);
+        IntList ids = ListConvert.ints(this.lines);
+        Map<Integer, Long> idToOccurrence = OccurrenceHelper.getOccurrences(ids);
+
+        return Result.of(this.solve(false, idToOccurrence), this.solve(true, idToOccurrence));
     }
 
-    @Override
-    protected void parse() {
+    private Long solve(boolean lowestIds, Map<Integer, Long> idToOccurrence) {
+        Multimap<Long, Long> map = MultimapBuilder.treeKeys(lowestIds ? Comparator.naturalOrder() : Comparator.<Long>reverseOrder()).arrayListValues().build();
+        idToOccurrence.forEach((k, v) -> map.put(v, Long.valueOf(k)));
 
+        return map.entries().stream().limit(3).map(Map.Entry::getValue).reduce(1L, (a, b) -> a * b);
     }
 }
