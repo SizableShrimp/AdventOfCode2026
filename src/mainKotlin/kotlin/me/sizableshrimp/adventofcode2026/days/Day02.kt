@@ -33,14 +33,11 @@ class Day02 : Day() {
         //
         // Then, the challenge only becomes sequencing the order in which you take the color groups.
         // The most optimal order is actually the reverse order of ROYGBV, since this maximizes the distance
-        // to be 5 between each color when taking R -> V -> B -> G -> Y -> O, for a total of 25 steps
-        // between the colors.
+        // to be 5 between each color when taking R -> V -> B -> G -> Y -> O, assuming all 6 colors show up.
+        // Even if that assumption doesn't hold (it didn't on my input), it's still optimal to take the reverse order,
+        // as it maximizes the number of 5-step transitions you can take.
         //
-        // This is assuming all 6 colors show up; every missing color (besides red) subtracts 6 steps from this count.
-        // (5 steps are subtracted for the missing color and 1 more step is subtracted for the less optimal step count.)
-        // For example, when blue is missing, going from V to G is 4 steps instead of 5, and you miss the 5 steps between V and B.
-        //
-        // One more note is that you must take away one occurrence of every color that isn't red to account for the instruction
+        // One note is that you must take away one occurrence of every color that isn't red to account for the instruction
         // needed to go to that color group. Since you start on red, you can use every red instruction to contribute 6 steps,
         // unlike the other colors.
 
@@ -62,10 +59,15 @@ class Day02 : Day() {
             pos = target
         }
 
-        part2 += 25
-        for (i in 1..<6) {
-            if (!seen[i]) {
-                part2 -= 6
+        // Count up the transition steps for part 2
+        var gap = 5
+        for (i in 5 downTo 1) {
+            if (seen[i]) {
+                part2 += gap
+                gap = 5
+            } else {
+                // Every missing color means we take 1 less step to the subsequent color
+                gap--
             }
         }
 
