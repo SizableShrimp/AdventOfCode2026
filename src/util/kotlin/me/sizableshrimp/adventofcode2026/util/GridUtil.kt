@@ -90,6 +90,15 @@ fun List<String>.toCharGrid(): Array<CharArray> = GridHelper.createCharGrid(this
  */
 fun List<String>.toIntGrid(): Array<IntArray> = GridHelper.createIntGrid(this)
 
+fun <T> Array<Array<T>>.isValid(coord: Coordinate) = GridHelper.isValid(this, coord)
+fun Array<IntArray>.isValid(coord: Coordinate) = GridHelper.isValid(this, coord)
+fun Array<LongArray>.isValid(coord: Coordinate) = GridHelper.isValid(this, coord)
+fun Array<CharArray>.isValid(coord: Coordinate) = GridHelper.isValid(this, coord)
+fun Array<ByteArray>.isValid(coord: Coordinate) = GridHelper.isValid(this, coord)
+fun Array<DoubleArray>.isValid(coord: Coordinate) = GridHelper.isValid(this, coord)
+fun Array<FloatArray>.isValid(coord: Coordinate) = GridHelper.isValid(this, coord)
+fun Array<BooleanArray>.isValid(coord: Coordinate) = GridHelper.isValid(this, coord)
+
 operator fun <T> Array<Array<T>>.get(coord: Coordinate) = this[coord.y][coord.x]
 operator fun Array<IntArray>.get(coord: Coordinate) = this[coord.y][coord.x]
 operator fun Array<LongArray>.get(coord: Coordinate) = this[coord.y][coord.x]
@@ -98,6 +107,23 @@ operator fun Array<ByteArray>.get(coord: Coordinate) = this[coord.y][coord.x]
 operator fun Array<DoubleArray>.get(coord: Coordinate) = this[coord.y][coord.x]
 operator fun Array<FloatArray>.get(coord: Coordinate) = this[coord.y][coord.x]
 operator fun Array<BooleanArray>.get(coord: Coordinate) = this[coord.y][coord.x]
+
+/** Returns `null` if the coordinate isn't valid for the grid (outside the bounds of the grid), otherwise returns the value at that point in the grid */
+fun <T> Array<Array<T>>.getOrNull(coord: Coordinate) = if (this.isValid(coord)) this[coord.y][coord.x] else null
+/** Returns `null` if the coordinate isn't valid for the grid (outside the bounds of the grid), otherwise returns the value at that point in the grid */
+fun Array<IntArray>.getOrNull(coord: Coordinate) = if (this.isValid(coord)) this[coord.y][coord.x] else null
+/** Returns `null` if the coordinate isn't valid for the grid (outside the bounds of the grid), otherwise returns the value at that point in the grid */
+fun Array<LongArray>.getOrNull(coord: Coordinate) = if (this.isValid(coord)) this[coord.y][coord.x] else null
+/** Returns `null` if the coordinate isn't valid for the grid (outside the bounds of the grid), otherwise returns the value at that point in the grid */
+fun Array<CharArray>.getOrNull(coord: Coordinate) = if (this.isValid(coord)) this[coord.y][coord.x] else null
+/** Returns `null` if the coordinate isn't valid for the grid (outside the bounds of the grid), otherwise returns the value at that point in the grid */
+fun Array<ByteArray>.getOrNull(coord: Coordinate) = if (this.isValid(coord)) this[coord.y][coord.x] else null
+/** Returns `null` if the coordinate isn't valid for the grid (outside the bounds of the grid), otherwise returns the value at that point in the grid */
+fun Array<DoubleArray>.getOrNull(coord: Coordinate) = if (this.isValid(coord)) this[coord.y][coord.x] else null
+/** Returns `null` if the coordinate isn't valid for the grid (outside the bounds of the grid), otherwise returns the value at that point in the grid */
+fun Array<FloatArray>.getOrNull(coord: Coordinate) = if (this.isValid(coord)) this[coord.y][coord.x] else null
+/** Returns `null` if the coordinate isn't valid for the grid (outside the bounds of the grid), otherwise returns the value at that point in the grid */
+fun Array<BooleanArray>.getOrNull(coord: Coordinate) = if (this.isValid(coord)) this[coord.y][coord.x] else null
 
 inline operator fun <reified T> Array<Array<T>>.set(coord: Coordinate, value: T) {
     this[coord.y][coord.x] = value
